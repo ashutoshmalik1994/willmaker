@@ -49,7 +49,7 @@ The demo user already owns **one completed will** (downloadable immediately) and
 
 ```bash
 # Postgres must be running locally and matching .env
-cd backend  && npm install && npm run db:setup && .env && npm run start:dev
+cd backend  && npm install && .env && npm run db:setup && npm run start:dev
 cd frontend && npm install && npm run dev
 ```
 
@@ -72,7 +72,7 @@ cd frontend && npm install && npm run dev
 
 ## Where AI tools helped, and where one got it wrong
 
-I used **Claude** (via the Claude CLI) to scaffold the NestJS modules and draft the first version of the system prompt for the interview engine.
+I used **Claude** (via the Claude CLI) and provided the PDF to scaffold the NestJS and NextJS code and modules and draft the first version of the system prompt for the interview engine. Then I reviewd and fix some of the functionality and code as per the requirement.
 
 **One thing it got wrong that I caught:** the first draft of the extraction prompt asked the model to return the _entire_ updated will JSON on every turn. In testing this caused the model to occasionally _drop_ previously-collected assets when the user's new message was unrelated to assets — a classic "forgets answers" bug. I changed the contract so the model returns a **patch** (a list of typed operations: `add_asset`, `set_executor`, `update_share`, …) which the backend applies to the stored will. The backend, not the model, is the source of truth. This is described in DECISIONS.md and is directly relevant to the INCIDENT.md scenario.
 
